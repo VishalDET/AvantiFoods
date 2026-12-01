@@ -1,0 +1,6 @@
+{
+  "name": "Avanti Foods",
+  "description": "An exquisite premium gourmet foods catalogue featuring luxury saffron, basmati rice, select cardamom, premium dates, and epicurean delicacies with fluid scroll transitions and high-end aesthetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

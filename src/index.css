@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@200..800&family=JetBrains+Mono:wght@100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  /* Natural Tones Colors */
+  --color-natural-white: #FDFCF8;
+  --color-natural-dark: #2D2926;
+  --color-natural-green: #4A5D4E;
+  --color-natural-green-hover: #3D4D41;
+  --color-natural-tan: #D4BDA0;
+  --color-natural-cream: #E5D3B3;
+  --color-natural-ochre: #A67B5B;
+  --color-natural-light-clay: #F5F1E9;
+  --color-natural-medium-clay: #EAE3D5;
+  --color-natural-border: #E5E2D9;
+  --color-natural-card-border: #F0ECE4;
+  --color-natural-gray-text: #5C5751;
+  --color-natural-light-text: #8B8378;
+
+  /* Re-mapping standard theme variables so current layouts flip seamlessly */
+  --color-gold-50: #4A5D4E;        /* Display titles in brand green */
+  --color-gold-100: #2D2926;       /* Main text in charcoal */
+  --color-gold-200: #5C5751;       /* Secondary body in warm gray */
+  --color-gold-300: #A67B5B;       /* Accents/ratings in rich ochre */
+  --color-gold-400: #4A5D4E;       /* Brand deep green labels */
+  --color-gold-500: #E5E2D9;       /* Borders and dividers */
+  --color-gold-600: #4A5D4E;       /* Primary buttons */
+  --color-gold-700: #3D4D41;       /* Button hovers */
+  --color-gold-800: #D4BDA0;       /* Sand accents */
+  --color-gold-900: #2D2926;       /* Deep charcoal for dark sections */
+
+  --color-emerald-50: #FDFCF8;     /* Ivory canvas background */
+  --color-emerald-100: #F5F1E9;    /* Light clay background */
+  --color-emerald-200: #EAE3D5;    /* Sand shade background */
+  --color-emerald-300: #E5D3B3;    /* Cream beige */
+  --color-emerald-400: #D4BDA0;    /* Warm sand */
+  --color-emerald-500: #4A5D4E;    /* Brand natural green */
+  --color-emerald-600: #3D4D41;    /* Deep brand natural green */
+  --color-emerald-700: #2D2926;    /* Dark charcoal text fallback */
+  --color-emerald-800: #EAE3D5;    /* Light clay grey */
+  --color-emerald-900: #F5F1E9;    /* Earth grey background */
+  --color-emerald-950: #FDFCF8;    /* CANVAS MAIN BACKGROUND (Light) */
+}
+
+@layer utilities {
+  .text-shadow-gold {
+    text-shadow: 0 0 12px rgba(74, 93, 78, 0.2);
+  }
+  .bg-noise {
+    background-image: radial-gradient(#4A5D4E 1.2px, transparent 0);
+    background-size: 20px 20px;
+  }
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #4A5D4E 0%, #A67B5B 50%, #2D2926 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .gold-gradient-bg {
+    background: linear-gradient(135deg, #4A5D4E 0%, #3D4D41 100%);
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Smooth Scrolling behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Exquisite custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFCF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #4A5D4E;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3D4D41;
+}
+
+/* Animations and Transitions */
+.blur-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Natural Tones High-End Contrast Fixes */
+footer {
+  background-color: #2D2926 !important;
+  color: rgba(253, 252, 248, 0.7) !important;
+  border-top-color: rgba(253, 252, 248, 0.1) !important;
+}
+
+footer h3, 
+footer h4,
+footer .text-gold-100 {
+  color: #FDFCF8 !important;
+}
+
+footer p, 
+footer span, 
+footer li, 
+footer a {
+  color: rgba(253, 252, 248, 0.7) !important;
+}
+
+footer a:hover {
+  color: #D4BDA0 !important;
+}
+
+footer input {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border-color: rgba(253, 252, 248, 0.15) !important;
+  color: #FDFCF8 !important;
+}
+
+footer input::placeholder {
+  color: rgba(253, 252, 248, 0.4) !important;
+}
+
+/* Ribbon section */
+section.bg-\[\#01140a\] {
+  background-color: #2D2926 !important;
+  border-color: rgba(253, 252, 248, 0.15) !important;
+}
+
+section.bg-\[\#01140a\] h4 {
+  color: #FDFCF8 !important;
+}
+
+section.bg-\[\#01140a\] p {
+  color: #D4BDA0 !important;
+}
+
+/* Card overrides for hover states */
+div[id^="product-card-"] {
+  background-color: #FDFCF8 !important;
+  border-color: #F0ECE4 !important;
+}
+
+div[id^="product-card-"]:hover {
+  border-color: #D4BDA0 !important;
+}

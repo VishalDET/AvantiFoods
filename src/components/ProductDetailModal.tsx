@@ -87,56 +87,56 @@ export default function ProductDetailModal({ product, onClose, onInquirySubmitte
                 className="w-full h-full object-cover filter brightness-[0.98]"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute top-3 left-3 bg-[#2D2926] border border-[#D4BDA0]/40 rounded-full px-3 py-1 font-mono text-[9px] text-white tracking-wider flex items-center gap-1.5 shadow-md">
-                <Globe className="w-3 h-3 text-[#D4BDA0]" />
-                {product.origin}
-              </div>
+              {product.origin && (
+                <div className="absolute top-3 left-3 bg-[#2D2926] border border-[#D4BDA0]/40 rounded-full px-3 py-1 font-mono text-[9px] text-white tracking-wider flex items-center gap-1.5 shadow-md">
+                  <Globe className="w-3 h-3 text-[#D4BDA0]" />
+                  {product.origin}
+                </div>
+              )}
             </div>
 
-            {/* Quality Certifications & Sourcing Heritage */}
+            {/* Product Specifications & Pack Options */}
             <div className="bg-[#F5F1E9] border border-[#E5E2D9] rounded-lg p-4 space-y-2">
               <div className="flex items-center gap-2 text-xs font-mono text-[#4A5D4E] font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4 text-[#4A5D4E]" />
-                Laboratory Sourcing Verified
+                Specifications &amp; Pack Options
               </div>
               <p className="text-xs text-[#5C5751] font-sans font-light leading-relaxed">
-                This batch has been tested at source for purity, moisture profile, active essential oil density, and chemical integrity. Zero synthetic additives, fillers, or artificial polishings are permitted.
+                Available pack sizes: {product.unit}. Product specifications, origin details, grades and current availability are provided on request.
               </p>
             </div>
 
-            {/* Detailed Technical Specs Table */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-mono uppercase tracking-[0.15em] text-[#4A5D4E] font-bold flex items-center gap-2">
-                <Warehouse className="w-3.5 h-3.5" />
-                Laboratory Calibration profile
-              </h4>
-              <div className="border border-[#E5E2D9] rounded-lg overflow-hidden bg-white shadow-sm">
-                <table className="w-full text-xs font-mono">
-                  <tbody>
-                    {Object.entries(product.specs).map(([key, value], idx) => (
-                      <tr key={idx} className="border-b border-[#E5E2D9] last:border-0 hover:bg-[#F5F1E9] transition-colors">
-                        <td className="px-3 py-2.5 text-[#5C5751] font-light border-r border-[#E5E2D9]">{key}</td>
-                        <td className="px-3 py-2.5 text-right text-[#2D2926] font-bold">{value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            {/* Detailed Technical Specs Table (only when confirmed) */}
+            {Object.keys(product.specs).length > 0 && (
+              <div className="space-y-3">
+                <h4 className="text-xs font-mono uppercase tracking-[0.15em] text-[#4A5D4E] font-bold flex items-center gap-2">
+                  <Warehouse className="w-3.5 h-3.5" />
+                  Product Specifications
+                </h4>
+                <div className="border border-[#E5E2D9] rounded-lg overflow-hidden bg-white shadow-sm">
+                  <table className="w-full text-xs font-mono">
+                    <tbody>
+                      {Object.entries(product.specs).map(([key, value], idx) => (
+                        <tr key={idx} className="border-b border-[#E5E2D9] last:border-0 hover:bg-[#F5F1E9] transition-colors">
+                          <td className="px-3 py-2.5 text-[#5C5751] font-light border-r border-[#E5E2D9]">{key}</td>
+                          <td className="px-3 py-2.5 text-right text-[#2D2926] font-bold">{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right Column: Culinary Info & Corporate Inquiry Form */}
           <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-6 bg-[#FDFCF8]">
             <div className="space-y-5">
-              {/* Category & Rating */}
+              {/* Category */}
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono tracking-[0.2em] text-[#4A5D4E] uppercase bg-[#4A5D4E]/10 px-3 py-1 rounded border border-[#4A5D4E]/20 font-bold">
                   {product.category.replace('-', ' ')}
                 </span>
-                <div className="flex items-center gap-1.5 bg-[#F5F1E9] px-2.5 py-1 rounded border border-[#E5E2D9] text-xs font-mono font-bold text-[#2D2926]">
-                  <Award className="w-3.5 h-3.5 text-[#A67B5B]" />
-                  <span>Quality Grade 1</span>
-                </div>
               </div>
 
               {/* Title & Description */}
@@ -150,15 +150,17 @@ export default function ProductDetailModal({ product, onClose, onInquirySubmitte
               </div>
 
               {/* Gastronomic Pairing Card */}
-              <div className="border-l-2 border-[#4A5D4E] bg-[#F5F1E9] p-4 rounded-r-lg space-y-1">
-                <h4 className="text-[10px] font-mono uppercase tracking-widest text-[#4A5D4E] font-bold flex items-center gap-1.5">
-                  <Award className="w-3.5 h-3.5 text-[#4A5D4E]" /> 
-                  Pairing & Culinary Properties
-                </h4>
-                <p className="text-xs text-[#2D2926] italic leading-relaxed">
-                  "{product.pairingSuggestions}"
-                </p>
-              </div>
+              {product.pairingSuggestions && (
+                <div className="border-l-2 border-[#4A5D4E] bg-[#F5F1E9] p-4 rounded-r-lg space-y-1">
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest text-[#4A5D4E] font-bold flex items-center gap-1.5">
+                    <Award className="w-3.5 h-3.5 text-[#4A5D4E]" /> 
+                    Pairing & Culinary Properties
+                  </h4>
+                  <p className="text-xs text-[#2D2926] italic leading-relaxed">
+                    "{product.pairingSuggestions}"
+                  </p>
+                </div>
+              )}
 
               {/* Inquiry Form Block */}
               <div className="border-t border-[#E5E2D9] pt-5 space-y-4">
@@ -276,7 +278,7 @@ export default function ProductDetailModal({ product, onClose, onInquirySubmitte
                         ) : (
                           <>
                             <Send className="w-3.5 h-3.5" />
-                            Submit Specifications & Quote Request
+                            Enquire About This Product
                           </>
                         )}
                       </button>
@@ -302,7 +304,7 @@ export default function ProductDetailModal({ product, onClose, onInquirySubmitte
                       </div>
 
                       <p className="text-xs text-[#5C5751] font-sans font-light leading-relaxed max-w-sm mx-auto">
-                        Thank you for your interest. A representative from the Avanti Foods Global Sourcing desk will contact you at <span className="font-semibold">{formData.email}</span> within 24 business hours with certified lab analysis documents and a CIF/FOB wholesale quotation.
+                        Thank you for your enquiry. Our team will review your request and respond to <span className="font-semibold">{formData.email}</span> with available product specifications and pricing details.
                       </p>
 
                       <button

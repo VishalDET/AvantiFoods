@@ -35,16 +35,16 @@ export default function Footer() {
           <div className="md:col-span-5 flex flex-col space-y-8">
             <div>
               <img src="/images/avanti-food.png" alt="Avanti Foods Logo" className="h-12 md:h-24 w-auto object-contain brightness-0 invert opacity-90" />
-              <p className="text-[10px] font-mono tracking-[0.25em] text-[#D4BDA0] uppercase font-bold mt-4">
-                Purveyors of Exquisite Commodities
-              </p>
             </div>
 
             <p className="text-xs text-[#FDFCF8]/60 leading-relaxed font-light max-w-sm">
-              Securing, verifying, and distributing the absolute pinnacle of high-altitude agricultural commodities. Lab-tested, completely pure, and traceable to source communities.
+              Avanti Foods Limited supplies a wide range of quality food ingredients to wholesalers, retailers, manufacturers and food businesses in the UK and international markets. We focus on trusted sourcing, competitive pricing and reliable service.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 space-y-2">
+              <p className="text-xs text-[#FDFCF8]/70 font-light max-w-sm">
+                Keep up to date with our latest products, new arrivals and company news. Sign up to receive updates from Avanti Foods.
+              </p>
               <form onSubmit={handleSubscribe} className="w-full relative group max-w-sm">
                 <input
                   type="email"
@@ -78,10 +78,14 @@ export default function Footer() {
               Directory
             </h4>
             <ul className="space-y-4 text-xs font-light text-[#FDFCF8]/70">
-              <li><a href="#catalog" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">The Collection</a></li>
-              <li><a href="#story" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Our Heritage</a></li>
-              <li><a href="#standards" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Quality Standards</a></li>
-              <li><a href="#services" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Bespoke Purveying</a></li>
+              <li><a href="#catalog" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Products</a></li>
+              <li><a href="#story" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">About Us</a></li>
+              <li><a href="#standards" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Our Sourcing &amp; Quality</a></li>
+              <li><a href="#services" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Wholesale Services</a></li>
+              <li><a href="#contact" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Contact Us</a></li>
+              <li><a href="#contact" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Privacy Policy</a></li>
+              <li><a href="#contact" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Cookie Policy</a></li>
+              <li><a href="#contact" className="hover:text-[#D4BDA0] hover:translate-x-1 transition-all inline-block">Terms &amp; Conditions</a></li>
             </ul>
           </div>
 
@@ -92,14 +96,14 @@ export default function Footer() {
             </h4>
 
             <div className="space-y-4 text-xs font-light text-[#FDFCF8]/70">
-              <a href="mailto:purveyors@avantifoods.com" className="flex items-center gap-3 hover:text-[#D4BDA0] transition-colors group">
-                <Mail className="w-4 h-4 text-[#FDFCF8]/40 group-hover:text-[#D4BDA0] transition-colors" />
-                purveyors@avantifoods.com
-              </a>
+              <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-[#FDFCF8]/40 shrink-0" />
+                <span>[Insert monitored business email address]</span>
+              </div>
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#FDFCF8]/40 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#FDFCF8]/40 mt-0.5 shrink-0" />
                 <span className="leading-relaxed">
-                  Headquarters<br />Geneva, Switzerland
+                  Avanti Foods Limited<br />[Insert confirmed address]
                 </span>
               </div>
             </div>
@@ -128,8 +132,8 @@ export default function Footer() {
 
         {/* Absolute Bottom Bar */}
         <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 text-[10px] font-mono text-[#FDFCF8]/40 uppercase tracking-widest">
-          <span>© {new Date().getFullYear()} Avanti Foods.</span>
-          <span>Geneva • Dubai • London</span>
+          <span>© {new Date().getFullYear()} Avanti Foods Limited. All rights reserved.</span>
+          <span>Serving customers in the UK and international markets.</span>
           <button
             onClick={scrollToTop}
             className="flex items-center gap-2 hover:text-[#D4BDA0] transition-colors cursor-pointer group"

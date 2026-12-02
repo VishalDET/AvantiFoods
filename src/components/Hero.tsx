@@ -17,27 +17,19 @@ const HERO_SLIDES = [
   },
   {
     image: '/images/basmati_rice_1783066413157.jpg',
-    subtitle: 'Snow-Fed Himalayan Legends',
+    subtitle: 'Featured Product',
     title: 'Aged Basmati Rice',
-    description: 'Naturally matured for up to 24 months in temperature-regulated wooden silos. Experience extra-long slender grains that cook to perfect light fluffiness, releasing an enchanting, time-honored nutty aroma.',
-    badge: 'Aged 24 Months in Silos',
-    specs: [
-      { label: 'Sourcing', value: 'Himalayan Foothills' },
-      { label: 'Aging', value: '24-Month Silo' },
-      { label: 'Expansion', value: '2.4x Length' }
-    ]
+    description: 'Carefully selected basmati rice with the distinctive aroma and long, separate grains valued by chefs, retailers and food businesses. Available in a range of grades and pack sizes, subject to availability.',
+    badge: 'Aged Basmati Rice',
+    specs: []
   },
   {
     image: '/images/cardamom_pods_1783066425658.jpg',
-    subtitle: 'Rare Botanical Treasures',
-    title: '8mm Bold Cardamom',
-    description: 'Exquisite, hand-selected cardamom pods from rain-drenched estates in Kerala. Dried specifically to lock in a striking emerald green capsule enclosing dark, volatile oil-rich seeds with camphorous warmth.',
-    badge: 'Jumbo 8mm Pod Selections',
-    specs: [
-      { label: 'Sieving', value: 'Kerala Estates' },
-      { label: 'Size', value: '8.0mm - 8.5mm' },
-      { label: 'Oils', value: '4.8% Density' }
-    ]
+    subtitle: 'Featured Product',
+    title: 'Premium Green Cardamom',
+    description: 'Aromatic whole green cardamom, selected for its appearance, fragrance and suitability for a wide range of food applications. Ask our team about available grades, sizes, origins and pack formats.',
+    badge: 'Premium Green Cardamom',
+    specs: []
   },
   {
     image: '/images/sidr_honey_1783066438076.jpg',
@@ -75,10 +67,15 @@ export default function Hero({ onExploreClick }: HeroProps) {
     setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   };
 
+  const heroTagline = "Bringing the World's Finest Ingredients to You.";
+  const heroSupportingLine = 'Carefully sourced. Quality assured. Reliably delivered.';
+  const heroIntroduction =
+    'We source and supply a wide range of food ingredients from trusted producers and suppliers around the world. From everyday essentials to specialist ingredients, we help businesses find the products they need, with a focus on quality, competitive pricing and dependable service.';
+
   return (
     <section 
       id="hero-section" 
-      className="relative min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] w-full bg-[#FDFCF8] overflow-hidden flex flex-col lg:flex-row border-b border-[#E5E2D9]"
+      className="relative min-h-[calc(100vh-4rem)] w-full bg-[#FDFCF8] overflow-hidden flex flex-col lg:flex-row border-b border-[#E5E2D9]"
     >
       {/* Decorative background grid */}
       <div className="absolute left-0 top-0 w-full lg:w-[45%] h-full opacity-[0.04] bg-[radial-gradient(#4A5D4E_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none z-0" />
@@ -101,66 +98,60 @@ export default function Hero({ onExploreClick }: HeroProps) {
 
         {/* Active Slide Text Content Area */}
         <div className="my-auto py-8 lg:py-0 space-y-6 max-w-xl w-full">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-4 sm:space-y-6"
-            >
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 bg-[#4A5D4E]/10 border border-[#4A5D4E]/20 px-3 py-1.5 rounded-full shadow-sm">
+          <div className="space-y-4 sm:space-y-6">
+            {/* Badge */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center gap-2 bg-[#4A5D4E]/10 border border-[#4A5D4E]/20 px-3 py-1.5 rounded-full shadow-sm"
+              >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4A5D4E] animate-pulse" />
                 <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.2em] text-[#4A5D4E] uppercase font-bold">
                   {HERO_SLIDES[currentSlide].badge}
                 </span>
-              </div>
+              </motion.div>
+            </AnimatePresence>
 
-              {/* Subtitle */}
-              <span className="text-[10px] sm:text-xs font-sans tracking-[0.25em] sm:tracking-[0.3em] uppercase text-[#A67B5B] block font-bold">
-                {HERO_SLIDES[currentSlide].subtitle}
-              </span>
+            {/* Majestic Title */}
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[clamp(0.95rem,1.45vw,1.75rem)] lg:whitespace-nowrap font-serif text-[#2D2926] font-bold tracking-tight leading-[1.18]">
+              {heroTagline}
+            </h1>
 
-              {/* Majestic Title */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-serif text-[#2D2926] font-bold tracking-tight leading-[1.12]">
-                {HERO_SLIDES[currentSlide].title.split(' ').map((word, i) => (
-                  i === HERO_SLIDES[currentSlide].title.split(' ').length - 1 ? (
-                    <span key={i} className="text-[#4A5D4E] italic font-normal block sm:inline">{word}</span>
-                  ) : (
-                    <span key={i} className="mr-2 sm:mr-3">{word}</span>
-                  )
-                ))}
-              </h1>
+            {/* Subtitle */}
+            <span className="text-[10px] sm:text-xs font-sans tracking-[0.25em] sm:tracking-[0.3em] uppercase text-[#A67B5B] block font-bold">
+              {heroSupportingLine}
+            </span>
 
-              {/* Descriptive Storytelling Copy */}
-              <p className="text-sm sm:text-base text-[#5C5751] leading-relaxed font-sans font-light">
-                {HERO_SLIDES[currentSlide].description}
-              </p>
+            {/* Descriptive Storytelling Copy */}
+            <p className="text-sm sm:text-base text-[#5C5751] leading-relaxed font-sans font-light">
+              {heroIntroduction}
+            </p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2 w-full">
-                <button
-                  onClick={onExploreClick}
-                  className="flex items-center justify-center gap-2 bg-[#4A5D4E] text-white font-sans font-bold uppercase tracking-wider text-xs px-6 py-4 rounded-full shadow-lg hover:bg-[#3D4D41] hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 w-full sm:w-auto focus:outline-none"
-                >
-                  <Compass className="w-4 h-4" />
-                  Explore Catalogue
-                </button>
-                <button
-                  onClick={() => {
-                    const el = document.getElementById('standards');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="flex items-center justify-center gap-2 bg-[#F5F1E9] border border-[#E5E2D9] text-[#2D2926] font-sans font-semibold uppercase tracking-wider text-xs px-6 py-4 rounded-full shadow-md hover:bg-[#EAE3D5] hover:border-[#D4BDA0] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 w-full sm:w-auto focus:outline-none"
-                >
-                  <CheckCircle className="w-4 h-4 text-[#4A5D4E]" />
-                  Quality Standards
-                </button>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-2 w-full">
+              <button
+                onClick={onExploreClick}
+                className="flex items-center justify-center gap-2 bg-[#4A5D4E] text-white font-sans font-bold uppercase tracking-wider text-xs px-6 py-4 rounded-full shadow-lg hover:bg-[#3D4D41] hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 w-full sm:w-auto focus:outline-none"
+              >
+                <Compass className="w-4 h-4" />
+                Explore Our Products
+              </button>
+              <button
+                onClick={() => {
+                  const el = document.getElementById('standards');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="flex items-center justify-center gap-2 bg-[#F5F1E9] border border-[#E5E2D9] text-[#2D2926] font-sans font-semibold uppercase tracking-wider text-xs px-6 py-4 rounded-full shadow-md hover:bg-[#EAE3D5] hover:border-[#D4BDA0] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 w-full sm:w-auto focus:outline-none"
+              >
+                <CheckCircle className="w-4 h-4 text-[#4A5D4E]" />
+                Quality Standards
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Footer of Left Panel: Controls */}
@@ -211,7 +202,7 @@ export default function Hero({ onExploreClick }: HeroProps) {
       </div>
 
       {/* Right Panel: Image */}
-      <div className="w-full lg:w-[55%] h-[400px] sm:h-[450px] md:h-[550px] lg:h-full relative overflow-hidden self-stretch bg-[#2D2926]">
+      <div className="w-full lg:w-[55%] h-[400px] sm:h-[450px] md:h-[550px] lg:h-auto relative overflow-hidden self-stretch bg-[#2D2926]">
         
         <AnimatePresence mode="wait">
           <motion.div
@@ -249,22 +240,30 @@ export default function Hero({ onExploreClick }: HeroProps) {
               <div className="flex items-center gap-2 pb-2.5 sm:pb-3 mb-2.5 sm:mb-3 border-b border-white/10">
                 <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4BDA0]" />
                 <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-[#D4BDA0] font-bold truncate">
-                  Pristine Lab Traceability
+                  {HERO_SLIDES[currentSlide].specs.length > 0
+                    ? 'Pristine Lab Traceability'
+                    : HERO_SLIDES[currentSlide].title}
                 </span>
               </div>
-              
-              <div className="flex justify-between items-center sm:grid sm:grid-cols-3 gap-2 sm:gap-4">
-                {HERO_SLIDES[currentSlide].specs.map((spec, i) => (
-                  <div key={i} className="space-y-0.5 sm:space-y-1">
-                    <span className="block text-[7px] sm:text-[8px] font-mono uppercase text-[#8B8378] tracking-wider truncate">
-                      {spec.label}
-                    </span>
-                    <span className="block text-[10px] sm:text-xs font-serif font-semibold text-white tracking-wide truncate">
-                      {spec.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
+
+              {HERO_SLIDES[currentSlide].specs.length > 0 ? (
+                <div className="flex justify-between items-center sm:grid sm:grid-cols-3 gap-2 sm:gap-4">
+                  {HERO_SLIDES[currentSlide].specs.map((spec, i) => (
+                    <div key={i} className="space-y-0.5 sm:space-y-1">
+                      <span className="block text-[7px] sm:text-[8px] font-mono uppercase text-[#8B8378] tracking-wider truncate">
+                        {spec.label}
+                      </span>
+                      <span className="block text-[10px] sm:text-xs font-serif font-semibold text-white tracking-wide truncate">
+                        {spec.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-[11px] sm:text-xs font-sans font-light text-white/90 leading-relaxed">
+                  {HERO_SLIDES[currentSlide].description}
+                </p>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>

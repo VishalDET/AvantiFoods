@@ -24,6 +24,41 @@ const ICON_MAP: Record<string, React.ComponentType<any>> = {
   Compass
 };
 
+const CATEGORY_DESCRIPTIONS: Record<string, { heading?: string; text: string }[]> = {
+  'spices-seasonings': [
+    {
+      heading: 'Whole Spices',
+      text: 'A selection of whole spices chosen for their characteristic aroma, flavour and versatility across food manufacturing, retail and catering.'
+    },
+    {
+      heading: 'Ground Spices',
+      text: 'Ground spices for use in food production, commercial kitchens and retail packs. Ask about available grades, blends, pack sizes and product specifications.'
+    }
+  ],
+  'pulses-lentils': [
+    {
+      text: 'A range of popular pulses and lentils for wholesale, retail, food manufacturing and catering. Available options include whole and split varieties, subject to stock and specification.'
+    }
+  ],
+  rice: [
+    {
+      text: 'A range of rice varieties, including basmati and parboiled options, for wholesalers, retailers and food service customers.'
+    }
+  ],
+  'flour-milling': [
+    {
+      heading: 'Wheat Flours',
+      text: 'Flours for a variety of food applications, including traditional cooking, baking and food manufacturing.'
+    }
+  ],
+  'nuts-seeds-dried-fruit': [
+    {
+      heading: 'Nuts',
+      text: 'A selection of nuts and kernels available in different grades and pack formats, subject to availability.'
+    }
+  ]
+};
+
 interface CatalogProps {
   onOpenProduct: (product: Product) => void;
 }
@@ -112,7 +147,7 @@ export default function Catalog({ onOpenProduct }: CatalogProps) {
           badgeIcon={<Compass className="w-3.5 h-3.5" />}
           title="Our Premium Product Portfolio"
           highlightWord="Portfolio"
-          description="Avanti Foods coordinates directly with premium farming estates to distribute certified-purity pulses, grains, stoneground flours, spices, harvest vegetables, and artisanal reserves. This showcase represents our active wholesale, export, and food-service catalog."
+          description="Explore our range of food ingredients, supplied to meet the needs of wholesalers, retailers, manufacturers and food service businesses. Product grades, origins, pack sizes and availability may vary. Contact us for current specifications and pricing."
         />
 
         {/* Search, Filter, & Sort Controls */}
@@ -253,6 +288,24 @@ export default function Catalog({ onOpenProduct }: CatalogProps) {
           </div>
         </div>
 
+        {/* Selected Category Description */}
+        {selectedCategory !== 'all' && CATEGORY_DESCRIPTIONS[selectedCategory] && (
+          <div className="p-5 sm:p-6 rounded-xl border border-[#E5E2D9] bg-[#F5F1E9]/70 space-y-3">
+            {CATEGORY_DESCRIPTIONS[selectedCategory].map((item, idx) => (
+              <div key={idx} className="space-y-1">
+                {item.heading && (
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-[#4A5D4E] font-bold">
+                    {item.heading}
+                  </h3>
+                )}
+                <p className="text-xs sm:text-sm text-[#5C5751] font-sans font-light leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Grid Display Container */}
         <AnimatePresence mode="wait">
           {filteredProducts.length === 0 ? (
@@ -305,15 +358,12 @@ export default function Catalog({ onOpenProduct }: CatalogProps) {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#2D2926]/40 via-transparent to-transparent opacity-60" />
 
                     {/* Origin Tag */}
-                    <div className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2D2926]/90 border border-[#D4BDA0]/30 text-[9px] font-mono tracking-wider text-white shadow-md">
-                      <MapPin className="w-3 h-3 text-[#D4BDA0]" />
-                      {product.origin}
-                    </div>
-
-                    {/* Quality Certificate Badge */}
-                    <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded bg-[#4A5D4E] text-white text-[8px] font-mono tracking-wider uppercase font-bold">
-                      Certified
-                    </div>
+                    {product.origin && (
+                      <div className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2D2926]/90 border border-[#D4BDA0]/30 text-[9px] font-mono tracking-wider text-white shadow-md">
+                        <MapPin className="w-3 h-3 text-[#D4BDA0]" />
+                        {product.origin}
+                      </div>
+                    )}
 
                     {/* Hover spec viewer */}
                     <div className="absolute inset-0 bg-[#2D2926]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -350,7 +400,7 @@ export default function Catalog({ onOpenProduct }: CatalogProps) {
                     {/* Sourcing Details Action Block */}
                     <div className="pt-3 border-t border-[#F0ECE4] flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="text-[9px] font-mono text-[#8B8378] uppercase block font-semibold">Standard Packaging</span>
+                        <span className="text-[9px] font-mono text-[#8B8378] uppercase block font-semibold">Pack Options</span>
                         <span className="text-xs text-[#4A5D4E] font-bold block truncate max-w-[150px]">
                           {product.unit}
                         </span>

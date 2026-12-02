@@ -25,8 +25,8 @@ export default function Header({ onNavigate }: HeaderProps) {
   const menuItems = [
     { label: 'Products', id: 'catalog' },
     { label: 'About Us', id: 'story' },
-    // { label: 'Quality Standards', id: 'standards' },
-    // { label: 'Bespoke Services', id: 'services' },
+    { label: 'Our Sourcing & Quality', id: 'standards' },
+    { label: 'Wholesale Services', id: 'services' },
     { label: 'Contact Us', id: 'contact' },
   ];
 
@@ -63,13 +63,13 @@ export default function Header({ onNavigate }: HeaderProps) {
           </button>
 
           {/* Desktop Navigation */}
-          <nav id="desktop-nav" className="hidden lg:flex items-center gap-6 lg:gap-8">
+          <nav id="desktop-nav" className="hidden lg:flex items-center gap-4 xl:gap-7">
             {menuItems.map((item, index) => (
               <button
                 key={index}
                 id={`nav-item-${item.id}`}
                 onClick={() => onNavigate(item.id)}
-                className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#2D2926]/80 hover:text-[#4A5D4E] transition-colors duration-300 cursor-pointer py-1.5 relative group focus:outline-none"
+                className="text-[11px] font-sans font-bold uppercase tracking-[0.16em] xl:tracking-[0.2em] text-[#2D2926]/80 hover:text-[#4A5D4E] transition-colors duration-300 cursor-pointer py-1.5 relative group focus:outline-none whitespace-nowrap"
               >
                 {item.label}
                 {/* Micro-interaction underline expanding from center */}
@@ -92,10 +92,10 @@ export default function Header({ onNavigate }: HeaderProps) {
               onClick={() => {
                 onNavigate('contact');
               }}
-              className="hidden sm:flex items-center gap-2 bg-[#4A5D4E] hover:bg-[#3D4D41] text-white px-5 py-2.5 rounded-full text-[10px] font-sans font-bold uppercase tracking-widest shadow-md hover:shadow-lg transition-all duration-300 hover:translate-y-[-1px] active:translate-y-0 focus:outline-none cursor-pointer group"
+              className="hidden sm:flex items-center gap-2 bg-[#4A5D4E] hover:bg-[#3D4D41] text-white px-5 py-2.5 rounded-full text-[10px] font-sans font-bold uppercase tracking-widest shadow-md hover:shadow-lg transition-all duration-300 hover:translate-y-[-1px] active:translate-y-0 focus:outline-none cursor-pointer group whitespace-nowrap shrink-0"
             >
               <FileText className="w-3.5 h-3.5 text-[#D4BDA0]" />
-              <span>Corporate Inquiry</span>
+              <span>Request a Quote</span>
               <ArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
 

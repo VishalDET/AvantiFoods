@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, CheckCircle, X, Award, ShoppingBag } from 'lucide-react';
+import { Sparkles, CheckCircle, X, Award, ShoppingBag, ShieldCheck, FileText, Globe } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Catalog from './components/Catalog';
@@ -85,6 +85,39 @@ export default function App() {
                 <h4 className="font-serif font-bold text-white tracking-wide text-sm sm:text-base">100% DIRECT ORIGINS</h4>
                 <p className="text-[10px] font-mono text-[#D4BDA0] uppercase tracking-widest mt-0.5 font-bold">Traceable Sourcing No Intermediate Middlemen</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Quality and Trust Highlights Strip */}
+        <section className="bg-[#F5F1E9]/60 border-b border-[#E5E2D9] py-5 px-6 md:px-12 relative">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            <div className="flex items-center gap-3">
+              <CheckCircle className="w-4 h-4 text-[#4A5D4E] shrink-0" />
+              <span className="text-xs sm:text-sm font-sans font-medium text-[#2D2926]">
+                Carefully selected suppliers
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <ShieldCheck className="w-4 h-4 text-[#4A5D4E] shrink-0" />
+              <span className="text-xs sm:text-sm font-sans font-medium text-[#2D2926]">
+                Quality and food safety focused
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <FileText className="w-4 h-4 text-[#4A5D4E] shrink-0" />
+              <span className="text-xs sm:text-sm font-sans font-medium text-[#2D2926]">
+                Product specifications available on request
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Globe className="w-4 h-4 text-[#4A5D4E] shrink-0" />
+              <span className="text-xs sm:text-sm font-sans font-medium text-[#2D2926]">
+                UK and international supply enquiries welcome
+              </span>
             </div>
           </div>
         </section>
